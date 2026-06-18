@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+xgboost
+scikit-learn
+pandas
+numpy
+chromadb
+sentence-transformers
+groq
+pymupdf
+joblib
+python-dotenv
+imbalanced-learn

@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+myenv/
+.env
+.venv/
+*.csv
+*.ipynb
+.git/
+.gitignore
+chroma_db/
+data.py
+generate_dataset.py
