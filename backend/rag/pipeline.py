@@ -146,7 +146,7 @@ Be direct and honest. Start your response with the probability assessment."""
 def generate_explanation(user_input, ml_probability, retrieved_chunks):
     prompt = build_prompt(user_input, ml_probability, retrieved_chunks)
     response = groq_client.chat.completions.create(
-        model="llama-3.1-8b-instant",
+        model="openai/gpt-oss-20b",
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3,
         max_tokens=300
