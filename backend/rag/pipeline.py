@@ -149,7 +149,7 @@ def generate_explanation(user_input, ml_probability, retrieved_chunks):
         model="openai/gpt-oss-20b",
         messages=[{"role": "user", "content": prompt}],
         temperature=0.3,
-        max_tokens=300
+        max_completion_tokens=512,
     )
     return response.choices[0].message.content
 
