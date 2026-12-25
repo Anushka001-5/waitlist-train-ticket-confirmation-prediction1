@@ -11,7 +11,7 @@ load_dotenv()
 
 embedder      = SentenceTransformer('all-MiniLM-L6-v2')
 chroma_client = chromadb.PersistentClient(path="./chroma_db")
-groq_client   = Groq(api_key=os.getenv("GROQ_API_KEY"))
+groq_client   = Groq(api_key=os.getenv("GROQ_API_KEY"), timeout=8)
 
 
 def chunk_text(text, chunk_size=400, overlap=80):
@@ -218,7 +218,18 @@ def predict_and_explain(
     - Day of travel: {day_of_week}
     """
 
-    explanation = generate_explanation(user_summary, probability, retrieved)
+    try:
+        explanation = generate_explanation(
+            user_summary, probability, retrieved)
+        if not explanation:
+            raise ValueError("Empty explanation")
+    except Exception as e:
+        print(f"Explanation failed: {e}")
+        explanation = (
+            f"Estimated confirmation chance: {probability:.0%}. "
+            "A detailed explanation is unavailable right now. "
+            "Please check your PNR status before travelling."
+        )
 
     return {
         "probability":    round(probability * 100, 1),
