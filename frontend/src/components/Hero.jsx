@@ -40,10 +40,6 @@ export default function Hero() {
           className="w-full h-full object-cover"
         />
       </div>
-
-          <button className="text-white font-medium hover:text-violet-400 transition px-8 py-6">
-            Log in →
-          </button>
         </nav>
 {/* Hero Content */}
 <div className="relative z-20 flex flex-col items-center justify-center text-center min-h-[85vh] px-6">
